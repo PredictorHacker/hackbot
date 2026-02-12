@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicciones IA 1xBet Perú - Algoritmo Ganador</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+      body {
+        background-color: #0f172a;
+      }
+      .console-box {
+        font-family: monospace;
+        background-color: #1a1a1a;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 0 20px #00ff88;
+        color: #00ff88;
+        height: 250px;
+        overflow-y: auto;
+      }
+      .loading-screen {
+        font-family: monospace;
+        background: #000;
+        color: #00ff88;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        flex-direction: column;
+        z-index: 50;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+      }
+      .hidden-screen {
+        display: none;
+      }
+      .disabled-btn {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .game-btn {
+        transition: all 0.3s ease;
+        transform: scale(1);
+      }
+      .game-btn:hover {
+        transform: scale(1.02);
+      }
+      .glow-green {
+        box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+      }
+      .bank-icon {
+        filter: grayscale(1) brightness(2);
+        opacity: 0.6;
+        height: 25px;
+      }
+    </style>
+  </head>
+  <body class="text-white font-sans">
+    
+    <div id="loading" class="loading-screen">
+      <div class="mb-4 animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-green-500"></div>
+      <p id="loadingText">Conectando con el servidor 1xBet Perú...</p>
+    </div>
+
+    <div id="mainContent" class="hidden-screen">
+      <header class="w-full bg-gray-800 p-4 flex justify-between items-center border-b border-green-500/30">
+        <h1 class="text-xl font-bold text-green-400 flex items-center">
+          <span class="mr-2">🇵🇪</span> Predicciones IA
+        </h1>
+        <nav class="hidden md:flex space-x-4 text-sm">
+          <a href="#how" class="hover:text-green-400">Cómo funciona</a>
+          <a href="#games" class="hover:text-green-400">Juegos</a>
+        </nav>
+      </header>
+
+      <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+        <div class="mb-6 bg-green-500/10 text-green-400 px-4 py-1 rounded-full text-sm border border-green-500/20 animate-pulse">
+            ● SISTEMA ACTIVO PARA PERÚ
+        </div>
+        
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+          Gana Soles en automático con nuestra <span class="text-green-500">IA de Predicciones</span>
+        </h2>
+        
+        <p class="max-w-xl mb-8 text-gray-400 text-lg">
+          Únete a los miles de peruanos que usan nuestro algoritmo con 96% de precisión. 
+          ¡Retiros rápidos vía <b>Yape, BCP e Interbank</b>!
+        </p>
+
+        <button id="startButton" class="bg-gradient-to-r from-green-500 to-green-700 hover:from-green-600 hover:to-green-800 text-white font-bold py-4 px-10 rounded-2xl text-xl transition-all glow-green transform hover:scale-105">
+          ¡EMPEZAR A GANAR AHORA!
+        </button>
+
+        <div id="idInputSection" class="hidden mt-6 max-w-sm w-full bg-gray-800 p-6 rounded-2xl border border-gray-700">
+          <label class="block text-sm mb-2 text-gray-400">Ingresa tu ID de 1xBet / BetAndYou:</label>
+          <input id="betIdInput" type="text" inputmode="numeric" pattern="\d*" placeholder="Ej: 4855210" class="w-full p-4 rounded-lg border border-gray-600 bg-gray-900 text-white focus:outline-none focus:ring-2 focus:ring-green-400 transition-all text-center text-xl font-bold">
+          <button id="submitIdBtn" class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg transition-colors">
+            VINCULAR MI ID
+          </button>
+          <p id="inputError" class="hidden mt-2 text-red-500 text-sm">
+            ID inválido. Ingresa al menos 6 números para sincronizar.
+          </p>
+        </div>
+
+        <div id="gameButtonsSection" class="hidden mt-8 w-full max-w-md animate-fade-in">
+          <h3 class="text-xl font-semibold mb-6">Elige tu juego hoy:</h3>
+          <div class="grid grid-cols-1 gap-4">
+            <a href="https://aviator-my-rhack.vercel.app/" class="game-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-4 rounded-xl flex justify-between items-center">
+              <span>✈️ Señales Aviator VIP</span>
+              <span class="text-xs bg-blue-400 px-2 py-1 rounded">98% Precisión</span>
+            </a>
+            <a href="https://mines-my-rhack.vercel.app/" class="game-btn bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-4 rounded-xl flex justify-between items-center">
+              <span>💣 Hack de Minas</span>
+              <span class="text-xs bg-purple-400 px-2 py-1 rounded">Hack Activo</span>
+            </a>
+            <button disabled class="game-btn disabled-btn bg-gray-700 text-gray-400 font-bold py-4 px-4 rounded-xl flex justify-between items-center">
+              <span>⚽ Penalty Shoot Out</span>
+              <span class="text-xs border border-gray-500 px-2 py-1 rounded">Próximamente</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-12 flex justify-center items-center gap-6 opacity-50 grayscale hover:grayscale-0 transition-all">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Logo_BCP.svg/2560px-Logo_BCP.svg.png" class="h-6" alt="BCP">
+            <img src="https://www.interbank.pe/o/interbank-theme/images/logo.png" class="h-6" alt="Interbank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/Yape_logo.png" class="h-8" alt="Yape">
+        </div>
+      </section>
+
+      <section id="how" class="py-16 bg-gray-800 px-4 border-t border-gray-700">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl font-bold mb-10 text-center">Cómo Funciona</h2>
+          <div class="grid md:grid-cols-3 gap-8 text-sm">
+            <div class="bg-gray-900 p-6 rounded-2xl border-l-4 border-green-500">
+              <h3 class="text-lg font-semibold mb-3 text-green-400">1. Vincula tu ID</h3>
+              <p class="text-gray-400">Sincronizamos tu cuenta con nuestro servidor para detectar la falla del algoritmo.</p>
+            </div>
+            <div class="bg-gray-900 p-6 rounded-2xl border-l-4 border-green-500">
+              <h3 class="text-lg font-semibold mb-3 text-green-400">2. Activa el Bot</h3>
+              <p class="text-gray-400">El bot analiza los patrones de 1xBet y te da la señal exacta antes de que ocurra.</p>
+            </div>
+            <div class="bg-gray-900 p-6 rounded-2xl border-l-4 border-green-500">
+              <h3 class="text-lg font-semibold mb-3 text-green-400">3. Retira Soles</h3>
+              <p class="text-gray-400">Sigue la estrategia y retira tus ganancias directo a Yape o tu banco favorito.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="text-center text-gray-500 text-xs py-10 px-4">
+        © 2026 Predicciones IA Perú. El software #1 de análisis. <br>
+        Juega con responsabilidad. No estamos afiliados oficialmente a 1xBet.
+      </footer>
+    </div>
+
+    <script>
+      // Эмуляция загрузки
+      const loadingTexts = [
+        "Conectando con el servidor 1xBet Perú...",
+        "Analizando algoritmos de hoy...",
+        "Sincronizando base de datos VIP...",
+        "Acceso concedido. ¡Bienvenido!"
+      ];
+      
+      let textIdx = 0;
+      const lText = document.getElementById("loadingText");
+      
+      const textInterval = setInterval(() => {
+        textIdx++;
+        if (loadingTexts[textIdx]) lText.innerText = loadingTexts[textIdx];
+      }, 800);
+
+      setTimeout(() => {
+        clearInterval(textInterval);
+        document.getElementById("loading").classList.add("hidden-screen");
+        document.getElementById("mainContent").classList.remove("hidden-screen");
+      }, 3000);
+
+      // Логика кнопок
+      const startButton = document.getElementById("startButton");
+      const idInputSection = document.getElementById("idInputSection");
+      const submitIdBtn = document.getElementById("submitIdBtn");
+      const betIdInput = document.getElementById("betIdInput");
+      const inputError = document.getElementById("inputError");
+      const gameButtonsSection = document.getElementById("gameButtonsSection");
+
+      startButton.addEventListener("click", () => {
+        startButton.classList.add("hidden");
+        idInputSection.classList.remove("hidden");
+        betIdInput.focus();
+      });
+
+      submitIdBtn.addEventListener("click", () => {
+        const value = betIdInput.value.trim();
+        const isValid = /^\d{6,}$/.test(value);
+
+        if (!isValid) {
+          inputError.classList.remove("hidden");
+        } else {
+          submitIdBtn.innerText = "Sincronizando...";
+          submitIdBtn.disabled = true;
+          
+          setTimeout(() => {
+            idInputSection.classList.add("hidden");
+            gameButtonsSection.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }, 1500);
+        }
+      });
+    </script>
+</body>
+</html>
