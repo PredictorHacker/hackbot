@@ -1,215 +1,881 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ar-YE" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Predicciones IA 1xBet Perú - Algoritmo Ganador</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <style>
-      body {
-        background-color: #0f172a;
-      }
-      .console-box {
-        font-family: monospace;
-        background-color: #1a1a1a;
-        padding: 1rem;
-        border-radius: 0.5rem;
-        box-shadow: 0 0 20px #00ff88;
-        color: #00ff88;
-        height: 250px;
-        overflow-y: auto;
-      }
-      .loading-screen {
-        font-family: monospace;
-        background: #000;
-        color: #00ff88;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        flex-direction: column;
-        z-index: 50;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-      }
-      .hidden-screen {
-        display: none;
-      }
-      .disabled-btn {
-        opacity: 0.5;
-        cursor: not-allowed;
-      }
-      .game-btn {
-        transition: all 0.3s ease;
-        transform: scale(1);
-      }
-      .game-btn:hover {
-        transform: scale(1.02);
-      }
-      .glow-green {
-        box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
-      }
-      .bank-icon {
-        filter: grayscale(1) brightness(2);
-        opacity: 0.6;
-        height: 25px;
-      }
-    </style>
-  </head>
-  <body class="text-white font-sans">
-    
-    <div id="loading" class="loading-screen">
-      <div class="mb-4 animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-green-500"></div>
-      <p id="loadingText">Conectando con el servidor 1xBet Perú...</p>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>هاك بوت برو | التنبؤ بالطيارة والركلات - اليمن 🇾🇪</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --neon-green: #00ff88;
+      --neon-cyan: #00e5ff;
+      --yemen-red: #ce1126;
+      --gold: #f5b81b;
+      --bg-dark: #05070a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: #f8fafc;
+      font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* خلفية سيبرانية متحركة بلمسة يمنية */
+    .bg-animated {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(206, 17, 38, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(0, 255, 136, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(0, 229, 255, 0.08) 0%, transparent 55%),
+        #05070a;
+    }
+
+    .bg-animated::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridMove 22s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(48px, 48px); }
+    }
+
+    /* شريط علوي بألوان علم اليمن */
+    .yemen-top-stripe {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #ce1126 0%, #ce1126 33%, #ffffff 33%, #ffffff 66%, #111111 66%, #111111 100%);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+    }
+
+    .neon-text {
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.7), 0 0 18px rgba(0, 255, 136, 0.4);
+    }
+
+    /* شاشة التحميل */
+    .console-loading {
+      font-family: 'Cairo', monospace;
+      background: radial-gradient(circle at center, #0a1410 0%, #030507 100%);
+      color: var(--neon-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      z-index: 100;
+      position: fixed;
+      inset: 0;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .console-loading.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      width: 240px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ce1126, #00ff88, #00e5ff);
+      border-radius: 99px;
+      animation: loadProgress 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 0 14px var(--neon-green);
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .hidden-screen {
+      display: none;
+    }
+
+    /* شارة اليمن */
+    .yemen-badge {
+      background: linear-gradient(135deg, rgba(206, 17, 38, 0.9), rgba(20, 20, 20, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 16px rgba(206, 17, 38, 0.35);
+    }
+
+    .counter-badge {
+      background: rgba(0, 255, 136, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 255, 136, 0.45);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--neon-green);
+      border-radius: 50%;
+      animation: livePulse 1.2s infinite;
+      box-shadow: 0 0 10px var(--neon-green);
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* بطاقة الربط الزجاجية */
+    .glow-card {
+      background: linear-gradient(160deg, rgba(13, 22, 34, 0.92), rgba(7, 11, 18, 0.96));
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(0, 255, 195, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 35px rgba(0, 255, 195, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glow-card:hover {
+      border-color: rgba(0, 255, 136, 0.9);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 42px rgba(0, 255, 136, 0.24);
+    }
+
+    .id-input {
+      color: #ffffff !important;
+      background: #0b1322 !important;
+      border: 1.5px solid rgba(0, 229, 255, 0.45);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      transition: all 0.25s ease;
+    }
+
+    .id-input::placeholder {
+      color: #64748b !important;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .id-input:focus {
+      outline: none;
+      border-color: var(--neon-green);
+      box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15), 0 0 22px rgba(0, 255, 136, 0.3);
+      background: #0f1a2e !important;
+    }
+
+    .connect-main-button {
+      background: linear-gradient(135deg, #00ff9d 0%, #00d4ff 100%);
+      color: #03110c;
+      font-weight: 900;
+      box-shadow: 0 10px 28px rgba(0, 255, 157, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .connect-main-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 255, 157, 0.55);
+      filter: brightness(1.06);
+    }
+
+    .signal-button {
+      background: linear-gradient(135deg, #00ff88 0%, #10b981 100%);
+      color: #02120b;
+      font-weight: 900;
+      box-shadow: 0 10px 28px rgba(0, 255, 136, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .signal-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 255, 136, 0.65);
+    }
+
+    .pulse {
+      animation: pulse-animation 1.5s infinite;
+    }
+
+    @keyframes pulse-animation {
+      0% { box-shadow: 0 0 0 0 rgba(245, 184, 27, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(245, 184, 27, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 184, 27, 0); }
+    }
+
+    /* إحصائيات */
+    .stat-box {
+      background: rgba(12, 18, 28, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.15rem;
+      padding: 1rem 0.75rem;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .stat-box:hover {
+      border-color: rgba(0, 255, 136, 0.45);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 255, 136, 0.1);
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00ff88, #00e5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 0.2rem;
+    }
+
+    /* مميزات وطرق الدفع المحلية */
+    .feature-item {
+      background: rgba(0, 255, 136, 0.07);
+      border: 1px solid rgba(0, 255, 136, 0.22);
+      border-radius: 99px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.78rem;
+      color: #bbf7d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .payment-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    /* صندوق الإيداع */
+    .deposit-box {
+      background: linear-gradient(155deg, rgba(35, 10, 14, 0.96), rgba(9, 11, 16, 0.98));
+      border: 1.5px solid rgba(245, 184, 27, 0.65);
+      box-shadow: 0 0 40px rgba(206, 17, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* قسم الفائزين الذهبي */
+    .winners-premium {
+      background: linear-gradient(145deg, rgba(28, 21, 8, 0.92), rgba(11, 10, 8, 0.96));
+      border: 1.5px solid rgba(245, 184, 27, 0.65);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 35px rgba(245, 184, 27, 0.16);
+      border-radius: 2rem;
+      padding: 2.2rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .winner-item {
+      background: linear-gradient(135deg, rgba(16, 18, 24, 0.95), rgba(8, 10, 14, 0.95));
+      border: 1px solid rgba(245, 184, 27, 0.22);
+      border-right: 4px solid #f5b81b;
+      border-radius: 1.1rem;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.25s ease;
+    }
+
+    .winner-item:hover {
+      transform: translateX(-5px);
+      border-color: rgba(245, 184, 27, 0.6);
+      box-shadow: 0 8px 24px rgba(245, 184, 27, 0.18);
+    }
+
+    .winner-id {
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      background: rgba(245, 184, 27, 0.1);
+      padding: 0.15rem 0.6rem;
+      border-radius: 99px;
+      color: #fde047;
+      font-size: 0.82rem;
+      border: 1px solid rgba(245, 184, 27, 0.35);
+      display: inline-block;
+    }
+
+    .winner-amount {
+      font-weight: 900;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+
+    /* بطاقات أوضاع اللعب */
+    .game-mode-card {
+      background: linear-gradient(160deg, rgba(16, 23, 38, 0.9), rgba(8, 12, 20, 0.95));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      border-radius: 1.5rem;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-mode-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--neon-green);
+      box-shadow: 0 18px 36px rgba(0, 255, 136, 0.16);
+    }
+
+    .precision-badge {
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid rgba(0, 255, 136, 0.4);
+      border-radius: 99px;
+      padding: 0.3rem 0.95rem;
+      display: inline-block;
+      font-weight: 700;
+      color: #6ee7b7;
+      font-size: 0.78rem;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(206, 17, 38, 0.6), rgba(0, 255, 136, 0.7), rgba(0, 229, 255, 0.6), transparent);
+      width: 80%;
+      margin: 2.5rem auto;
+    }
+
+    .trust-bar {
+      background: rgba(0, 255, 136, 0.07);
+      border: 1px solid rgba(0, 255, 136, 0.25);
+      border-radius: 99px;
+      padding: 0.5rem 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* حركة الظهور */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0e14; }
+    ::-webkit-scrollbar-thumb { background: #00ff88; border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+  <div class="yemen-top-stripe"></div>
+  <div class="bg-animated"></div>
+
+  <!-- شاشة التحميل -->
+  <div id="loading" class="console-loading">
+    <div class="text-4xl mb-3">🇾🇪</div>
+    <div class="text-2xl md:text-3xl font-black tracking-wide neon-text">هاك بوت برو — اليمن</div>
+    <div class="text-xs md:text-sm text-gray-400 mt-2">جاري تهيئة خوارزميات التنبؤ بالذكاء الاصطناعي...</div>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
     </div>
+    <div class="text-xs mt-4 text-green-300 opacity-80" id="loadingStatus">جاري الاتصال بخوادم اليمن...</div>
+  </div>
 
-    <div id="mainContent" class="hidden-screen">
-      <header class="w-full bg-gray-800 p-4 flex justify-between items-center border-b border-green-500/30">
-        <h1 class="text-xl font-bold text-green-400 flex items-center">
-          <span class="mr-2">🇵🇪</span> Predicciones IA
-        </h1>
-        <nav class="hidden md:flex space-x-4 text-sm">
-          <a href="#how" class="hover:text-green-400">Cómo funciona</a>
-          <a href="#games" class="hover:text-green-400">Juegos</a>
-        </nav>
-      </header>
+  <!-- المحتوى الرئيسي -->
+  <div id="mainContent" class="hidden-screen">
 
-      <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
-        <div class="mb-6 bg-green-500/10 text-green-400 px-4 py-1 rounded-full text-sm border border-green-500/20 animate-pulse">
-            ● SISTEMA ACTIVO PARA PERÚ
+    <!-- رأس الصفحة -->
+    <header class="fixed top-0.5 w-full bg-black/85 backdrop-blur-md px-4 py-3 flex justify-between items-center border-b border-green-500/30 z-50">
+      <h1 class="text-base md:text-xl font-black text-green-400 neon-text flex items-center gap-2">
+        <span>🤖 هاك بوت برو</span>
+        <span class="yemen-badge text-xs px-2.5 py-0.5 rounded-full text-white font-bold">🇾🇪 اليمن</span>
+      </h1>
+      <div class="counter-badge rounded-full px-3 py-1 text-xs font-bold flex items-center gap-2 text-green-300">
+        <span class="live-dot"></span>
+        <span><span id="onlineCount">284</span> متصل الآن</span>
+      </div>
+    </header>
+
+    <main class="pt-24 pb-12 px-4 max-w-5xl mx-auto">
+
+      <!-- القسم الرئيسي -->
+      <section class="text-center mb-10 reveal">
+        <div class="inline-flex items-center gap-2 bg-red-600/15 text-red-300 rounded-full px-4 py-1.5 text-xs md:text-sm font-bold mb-4 border border-red-500/40">
+          🔥 النسخة الرسمية لليمن | هاك بوت v3.5
         </div>
-        
-        <h2 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
-          Gana Soles en automático con nuestra <span class="text-green-500">IA de Predicciones</span>
+        <h2 class="text-3xl md:text-5xl font-black mb-4 leading-tight">
+          <span class="bg-gradient-to-r from-green-300 via-emerald-400 to-cyan-300 bg-clip-text text-transparent">
+            اربح بالذكاء الاصطناعي اللي يتنبأ
+          </span>
+          <br>
+          <span class="text-yellow-400">قبل ما تطير وتنفجر الطيارة</span>
         </h2>
-        
-        <p class="max-w-xl mb-8 text-gray-400 text-lg">
-          Únete a los miles de peruanos que usan nuestro algoritmo con 96% de precisión. 
-          ¡Retiros rápidos vía <b>Yape, BCP e Interbank</b>!
+        <p class="text-gray-400 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+          خوارزمية متطورة مدربة على <strong class="text-green-400">+50,000 جولة</strong> من الطيارة، الألغام، وركلات الجزاء.
+          دقة التوقعات المثبتة: <span class="text-yellow-400 font-extrabold">97.8%</span>
         </p>
 
-        <button id="startButton" class="bg-gradient-to-r from-green-500 to-green-700 hover:from-green-600 hover:to-green-800 text-white font-bold py-4 px-10 rounded-2xl text-xl transition-all glow-green transform hover:scale-105">
-          ¡EMPEZAR A GANAR AHORA!
-        </button>
+        <div class="flex flex-wrap justify-center gap-2 mt-5">
+          <span class="feature-item">✅ سحب فوري بدون حدود</span>
+          <span class="feature-item">✅ شغال في صنعاء وعدن وكل المحافظات</span>
+          <span class="feature-item">✅ دعم فني 24/7</span>
+          <span class="feature-item">✅ خاص بأهل اليمن 🇾🇪</span>
+        </div>
+      </section>
 
-        <div id="idInputSection" class="hidden mt-6 max-w-sm w-full bg-gray-800 p-6 rounded-2xl border border-gray-700">
-          <label class="block text-sm mb-2 text-gray-400">Ingresa tu ID de 1xBet / BetAndYou:</label>
-          <input id="betIdInput" type="text" inputmode="numeric" pattern="\d*" placeholder="Ej: 4855210" class="w-full p-4 rounded-lg border border-gray-600 bg-gray-900 text-white focus:outline-none focus:ring-2 focus:ring-green-400 transition-all text-center text-xl font-bold">
-          <button id="submitIdBtn" class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg transition-colors">
-            VINCULAR MI ID
+      <!-- إحصائيات سريعة -->
+      <section class="grid grid-cols-3 gap-3 max-w-2xl mx-auto mb-10 reveal">
+        <div class="stat-box">
+          <div class="stat-value">97.8%</div>
+          <div class="stat-label">دقة الإشارات</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">+12K</div>
+          <div class="stat-label">مستخدم يمني</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">24/7</div>
+          <div class="stat-label">خادم نشط</div>
+        </div>
+      </section>
+
+      <!-- ====== قسم ربط الحساب ====== -->
+      <section class="max-w-md mx-auto mb-10 reveal">
+        <div class="glow-card rounded-3xl p-6 md:p-8">
+          <div class="text-center mb-6">
+            <div class="text-5xl mb-2">🔐✨</div>
+            <h3 class="text-2xl font-black bg-gradient-to-r from-cyan-300 to-green-300 bg-clip-text text-transparent">
+              اربط حسابك في 1xBet
+            </h3>
+            <p class="text-gray-300 text-xs md:text-sm mt-2 bg-black/40 inline-block px-3 py-1 rounded-full border border-white/10">
+              🔍 نتحقق من رقم الـ ID ونفعّل لك الإشارات الحصرية
+            </p>
+          </div>
+
+          <input
+            id="userId"
+            type="text"
+            inputmode="numeric"
+            placeholder="أدخل رقم الـ ID (مثال: 1234567890)"
+            class="id-input w-full p-3.5 rounded-xl text-center text-base"
+          />
+          <p id="inputError" class="hidden text-red-400 text-xs text-center mt-2 font-bold">
+            ⚠️ يا غالي، أدخل رقم ID صحيح لحسابك في 1xBet (4 أرقام على الأقل)
+          </p>
+
+          <button
+            id="connectButton"
+            class="connect-main-button w-full mt-4 py-3.5 rounded-xl text-base md:text-lg cursor-pointer"
+          >
+            🚀 ربط وتفعيل البوت الآن
           </button>
-          <p id="inputError" class="hidden mt-2 text-red-500 text-sm">
-            ID inválido. Ingresa al menos 6 números para sincronizar.
+
+          <div id="connectionSuccess" class="hidden text-green-400 font-bold mt-6 text-center space-y-3">
+            <div class="bg-green-500/10 border border-green-500/30 rounded-xl p-3">
+              <p class="text-sm">✅ المعرف: <span id="accountIdDisplay" class="font-mono text-white"></span> تم ربطه بنجاح</p>
+              <p class="text-xs text-gray-300 mt-1">🔓 خادم اليمن (صنعاء / عدن): <span class="text-cyan-300">متصل ⚡</span></p>
+            </div>
+            <button
+              id="getSignalButton"
+              class="signal-button w-full py-3.5 rounded-xl text-base md:text-lg cursor-pointer"
+            >
+              🎯 احصل على إشارة التنبؤ الآن
+            </button>
+          </div>
+
+          <!-- شريط طرق الإيداع والسحب الشائعة في اليمن -->
+          <div class="mt-6 pt-4 border-t border-white/10 text-center">
+            <p class="text-xs text-gray-400 mb-2">يدعم الإيداع والسحب السريع في اليمن:</p>
+            <div class="flex flex-wrap justify-center gap-1.5">
+              <span class="payment-pill">🏦 الكريمي</span>
+              <span class="payment-pill">📱 جوالي</span>
+              <span class="payment-pill">💳 ون كاش</span>
+              <span class="payment-pill">💵 USDT</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== صندوق الإيداع ====== -->
+      <section id="errorBox" class="hidden mb-14 max-w-md mx-auto">
+        <div class="deposit-box rounded-3xl p-6 md:p-8 text-center">
+          <div class="text-5xl mb-3">⚠️</div>
+          <h3 class="text-2xl font-black text-yellow-400 mb-2">الرصيد غير كافي للتفعيل</h3>
+          <p class="text-gray-300 mb-4 text-sm leading-relaxed">
+            عشان تفتح إشارات <strong class="text-green-400">هاك بوت برو</strong> المباشرة، لازم يكون عندك إيداع نشط في حسابك بـ 1xBet.
+          </p>
+
+          <div class="bg-black/60 border border-white/10 rounded-2xl p-4 mb-5">
+            <p class="text-xs text-gray-400">الحد الأدنى للإيداع المطلوب:</p>
+            <p class="text-3xl font-black text-green-400 mt-1">1,200 ريال يمني</p>
+            <p class="text-xs text-gray-400 mt-1">(أو ما يعادل 7 دولار أمريكي عبر المحافظ أو USDT)</p>
+          </div>
+
+          <a
+            href="https://reffpa.com/L?tag=d_6499670m_77523c_&site=6499670&ad=77523&r=registration"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="depositButton"
+            class="inline-block w-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-black font-black py-3.5 px-6 rounded-xl transition text-lg pulse"
+          >
+            💰 إيداع في 1xBet الآن
+          </a>
+
+          <div class="mt-5 bg-gray-900/90 border border-green-500/30 rounded-2xl p-3.5">
+            <p class="text-xs text-gray-300">🎁 الكود الترويجي الحصري لليمن:</p>
+            <div class="flex items-center justify-center gap-3 mt-1.5">
+              <span id="promoCode" class="text-2xl font-mono font-black text-green-400 tracking-widest">YMS333</span>
+              <button
+                id="copyPromoBtn"
+                type="button"
+                class="text-xs bg-green-500/20 hover:bg-green-500/30 text-green-300 border border-green-500/40 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer"
+              >
+                نسخ 📋
+              </button>
+            </div>
+            <p class="text-xs text-gray-400 mt-1.5">استخدم هذا الكود عند التسجيل أو الإيداع ← <span class="text-yellow-400 font-bold">+100% بونص ترحيبي</span></p>
+          </div>
+
+          <div class="mt-4 text-xs text-gray-400 border-t border-white/10 pt-3">
+            ⏳ العرض صالح لمدة <span id="countdownTimer" class="text-yellow-400 font-mono font-bold">47:59:59</span> للمستخدمين الموثقين
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== قسم آخر الفائزين ====== -->
+      <section class="mt-12 winners-premium reveal">
+        <div class="text-center mb-7">
+          <span class="text-yellow-300 text-xs font-bold bg-black/70 px-4 py-1.5 rounded-full border border-yellow-500/50 inline-block">
+            🏆 تحديث مباشر من اليمن 🇾🇪
+          </span>
+          <h3 class="text-2xl md:text-4xl font-black mt-3 bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 bg-clip-text text-transparent">
+            آخر الفائزين مع هاك بوت برو
+          </h3>
+          <p class="text-yellow-200/80 text-xs md:text-sm mt-2 font-semibold">
+            ✅ عمليات سحب موثقة ومؤكدة في الوقت الحقيقي
           </p>
         </div>
 
-        <div id="gameButtonsSection" class="hidden mt-8 w-full max-w-md animate-fade-in">
-          <h3 class="text-xl font-semibold mb-6">Elige tu juego hoy:</h3>
-          <div class="grid grid-cols-1 gap-4">
-            <a href="https://aviator-my-rhack.vercel.app/" class="game-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-4 rounded-xl flex justify-between items-center">
-              <span>✈️ Señales Aviator VIP</span>
-              <span class="text-xs bg-blue-400 px-2 py-1 rounded">98% Precisión</span>
-            </a>
-            <a href="https://mines-my-rhack.vercel.app/" class="game-btn bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-4 rounded-xl flex justify-between items-center">
-              <span>💣 Hack de Minas</span>
-              <span class="text-xs bg-purple-400 px-2 py-1 rounded">Hack Activo</span>
-            </a>
-            <button disabled class="game-btn disabled-btn bg-gray-700 text-gray-400 font-bold py-4 px-4 rounded-xl flex justify-between items-center">
-              <span>⚽ Penalty Shoot Out</span>
-              <span class="text-xs border border-gray-500 px-2 py-1 rounded">Próximamente</span>
-            </button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+          <div class="winner-item">
+            <div class="space-y-1.5">
+              <span class="winner-id">👤 ****<span id="winner1">5521</span></span>
+              <div class="text-white font-bold text-sm">
+                <span class="winner-name">محمد الهمداني</span>
+                <span class="winner-city text-xs text-gray-400 font-normal mr-1">• صنعاء</span>
+              </div>
+            </div>
+            <div class="text-left space-y-1">
+              <div class="text-xs text-amber-400/90 font-semibold">🕒 <span class="winner-time-text">منذ 3 دقائق</span></div>
+              <div class="winner-amount"><span id="amount1">245,000</span> <span class="text-xs text-yellow-300">ريال</span></div>
+            </div>
+          </div>
+
+          <div class="winner-item">
+            <div class="space-y-1.5">
+              <span class="winner-id">👤 ****<span id="winner2">4518</span></span>
+              <div class="text-white font-bold text-sm">
+                <span class="winner-name">علي اليافعي</span>
+                <span class="winner-city text-xs text-gray-400 font-normal mr-1">• عدن</span>
+              </div>
+            </div>
+            <div class="text-left space-y-1">
+              <div class="text-xs text-amber-400/90 font-semibold">🕒 <span class="winner-time-text">منذ 6 دقائق</span></div>
+              <div class="winner-amount"><span id="amount2">380,500</span> <span class="text-xs text-yellow-300">ريال</span></div>
+            </div>
+          </div>
+
+          <div class="winner-item">
+            <div class="space-y-1.5">
+              <span class="winner-id">👤 ****<span id="winner3">9476</span></span>
+              <div class="text-white font-bold text-sm">
+                <span class="winner-name">عبدالله التعزي</span>
+                <span class="winner-city text-xs text-gray-400 font-normal mr-1">• تعز</span>
+              </div>
+            </div>
+            <div class="text-left space-y-1">
+              <div class="text-xs text-amber-400/90 font-semibold">🕒 <span class="winner-time-text">منذ 11 دقيقة</span></div>
+              <div class="winner-amount"><span id="amount3">192,000</span> <span class="text-xs text-yellow-300">ريال</span></div>
+            </div>
+          </div>
+
+          <div class="winner-item">
+            <div class="space-y-1.5">
+              <span class="winner-id">👤 ****<span id="winner4">4412</span></span>
+              <div class="text-white font-bold text-sm">
+                <span class="winner-name">سارة الحضرمي</span>
+                <span class="winner-city text-xs text-gray-400 font-normal mr-1">• المكلا</span>
+              </div>
+            </div>
+            <div class="text-left space-y-1">
+              <div class="text-xs text-amber-400/90 font-semibold">🕒 <span class="winner-time-text">منذ 19 دقيقة</span></div>
+              <div class="winner-amount"><span id="amount4">510,000</span> <span class="text-xs text-yellow-300">ريال</span></div>
+            </div>
           </div>
         </div>
 
-        <div class="mt-12 flex justify-center items-center gap-6 opacity-50 grayscale hover:grayscale-0 transition-all">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Logo_BCP.svg/2560px-Logo_BCP.svg.png" class="h-6" alt="BCP">
-            <img src="https://www.interbank.pe/o/interbank-theme/images/logo.png" class="h-6" alt="Interbank">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/Yape_logo.png" class="h-8" alt="Yape">
+        <div class="text-center mt-6 space-y-2">
+          <div class="inline-block bg-black/60 border border-yellow-500/30 px-4 py-1.5 rounded-full text-xs text-yellow-300 font-bold">
+            ⚡ فائزون موثقون عبر نظام هاك بوت | الذكاء الاصطناعي نشط 24/7
+          </div>
+          <p class="text-yellow-500/70 text-xs">
+            🇾🇪 متوسط الأرباح اليومية للمستخدمين في اليمن: 150,000 – 650,000 ريال يمني
+          </p>
         </div>
       </section>
 
-      <section id="how" class="py-16 bg-gray-800 px-4 border-t border-gray-700">
-        <div class="max-w-4xl mx-auto">
-          <h2 class="text-3xl font-bold mb-10 text-center">Cómo Funciona</h2>
-          <div class="grid md:grid-cols-3 gap-8 text-sm">
-            <div class="bg-gray-900 p-6 rounded-2xl border-l-4 border-green-500">
-              <h3 class="text-lg font-semibold mb-3 text-green-400">1. Vincula tu ID</h3>
-              <p class="text-gray-400">Sincronizamos tu cuenta con nuestro servidor para detectar la falla del algoritmo.</p>
+      <div class="section-divider"></div>
+
+      <!-- ====== قسم أوضاع التنبؤ النشطة ====== -->
+      <section class="mt-6 mb-10 reveal">
+        <h3 class="text-2xl md:text-3xl font-black text-center mb-8 bg-gradient-to-r from-cyan-300 via-green-300 to-yellow-300 bg-clip-text text-transparent">
+          🎮 أوضاع التنبؤ النشطة الآن 🔥
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- الطيارة -->
+          <div class="game-mode-card">
+            <div class="text-5xl mb-3">✈️💥</div>
+            <h4 class="text-2xl font-black text-cyan-300">الطيارة (Aviator)</h4>
+            <p class="text-gray-300 text-sm mt-2 leading-relaxed">
+              تحديد نقطة الانفجار قبل الإقلاع بـ <span class="text-yellow-400 font-bold">30 ثانية</span>
+            </p>
+            <div class="mt-4">
+              <span class="precision-badge">🔮 الدقة: 98.2%</span>
             </div>
-            <div class="bg-gray-900 p-6 rounded-2xl border-l-4 border-green-500">
-              <h3 class="text-lg font-semibold mb-3 text-green-400">2. Activa el Bot</h3>
-              <p class="text-gray-400">El bot analiza los patrones de 1xBet y te da la señal exacta antes de que ocurra.</p>
+          </div>
+
+          <!-- الألغام -->
+          <div class="game-mode-card">
+            <div class="text-5xl mb-3">💣💎</div>
+            <h4 class="text-2xl font-black text-purple-300">الألغام (Mines)</h4>
+            <p class="text-gray-300 text-sm mt-2 leading-relaxed">
+              كشف المربعات الآمنة والخالية من القنابل بدقة عالية
+            </p>
+            <div class="mt-4">
+              <span class="precision-badge">🎯 الدقة: 96.5%</span>
             </div>
-            <div class="bg-gray-900 p-6 rounded-2xl border-l-4 border-green-500">
-              <h3 class="text-lg font-semibold mb-3 text-green-400">3. Retira Soles</h3>
-              <p class="text-gray-400">Sigue la estrategia y retira tus ganancias directo a Yape o tu banco favorito.</p>
+          </div>
+
+          <!-- الركلات -->
+          <div class="game-mode-card">
+            <div class="text-5xl mb-3">⚽🧤</div>
+            <h4 class="text-2xl font-black text-green-300">ركلات الجزاء</h4>
+            <p class="text-gray-300 text-sm mt-2 leading-relaxed">
+              توقع اتجاه الحارس وزاوية الهدف بنسبة نجاح <span class="text-green-400 font-bold">94%</span>
+            </p>
+            <div class="mt-4">
+              <span class="precision-badge">📊 تحليل مباشر بالذكاء الاصطناعي</span>
             </div>
           </div>
         </div>
+        <p class="text-center text-gray-400 text-xs md:text-sm mt-7">
+          ⚡ جميع الأوضاع الثلاثة تعمل في نفس الوقت لأعضاء هاك بوت برو في اليمن ⚡
+        </p>
       </section>
 
-      <footer class="text-center text-gray-500 text-xs py-10 px-4">
-        © 2026 Predicciones IA Perú. El software #1 de análisis. <br>
-        Juega con responsabilidad. No estamos afiliados oficialmente a 1xBet.
+      <!-- شريط الثقة -->
+      <div class="text-center mt-6 reveal">
+        <div class="trust-bar">
+          <span class="text-green-400">🔒</span>
+          <span class="text-xs text-gray-200 font-semibold">بياناتك محمية بالكامل بتشفير 256-bit SSL</span>
+          <span class="text-green-400">✅</span>
+        </div>
+      </div>
+
+      <!-- تذييل الصفحة -->
+      <footer class="text-center text-gray-500 text-xs mt-12 pt-6 border-t border-white/10">
+        <p class="font-semibold text-gray-400">© 2026 هاك بوت برو — النسخة الحصرية لليمن 🇾🇪</p>
+        <p class="mt-1">العب بمسؤولية. مخصص للبالغين +18 فقط.</p>
       </footer>
-    </div>
 
-    <script>
-      // Эмуляция загрузки
-      const loadingTexts = [
-        "Conectando con el servidor 1xBet Perú...",
-        "Analizando algoritmos de hoy...",
-        "Sincronizando base de datos VIP...",
-        "Acceso concedido. ¡Bienvenido!"
-      ];
-      
-      let textIdx = 0;
-      const lText = document.getElementById("loadingText");
-      
-      const textInterval = setInterval(() => {
-        textIdx++;
-        if (loadingTexts[textIdx]) lText.innerText = loadingTexts[textIdx];
-      }, 800);
+    </main>
+  </div>
 
+  <script>
+    // شاشة التحميل
+    const loadingEl = document.getElementById("loading");
+    const mainContentEl = document.getElementById("mainContent");
+    const loadingStatus = document.getElementById("loadingStatus");
+
+    const statusMessages = [
+      "جاري الاتصال بخوادم اليمن 🇾🇪...",
+      "تحميل خوارزميات التنبؤ v3.5...",
+      "مزامنة سيرفر صنعاء وعدن...",
+      "التحقق من تشفير الاتصال...",
+      "البوت جاهز للاستخدام! 🚀"
+    ];
+
+    let msgIndex = 0;
+    const msgInterval = setInterval(() => {
+      if (msgIndex < statusMessages.length - 1) {
+        msgIndex++;
+        loadingStatus.innerText = statusMessages[msgIndex];
+      }
+    }, 380);
+
+    setTimeout(() => {
+      clearInterval(msgInterval);
+      loadingEl.classList.add("fade-out");
+      mainContentEl.classList.remove("hidden-screen");
       setTimeout(() => {
-        clearInterval(textInterval);
-        document.getElementById("loading").classList.add("hidden-screen");
-        document.getElementById("mainContent").classList.remove("hidden-screen");
-      }, 3000);
+        loadingEl.style.display = "none";
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+      }, 450);
+    }, 2100);
 
-      // Логика кнопок
-      const startButton = document.getElementById("startButton");
-      const idInputSection = document.getElementById("idInputSection");
-      const submitIdBtn = document.getElementById("submitIdBtn");
-      const betIdInput = document.getElementById("betIdInput");
-      const inputError = document.getElementById("inputError");
-      const gameButtonsSection = document.getElementById("gameButtonsSection");
+    // عداد المتصلين المباشر
+    let online = 284;
+    setInterval(() => {
+      const change = Math.floor(Math.random() * 7) - 3;
+      const next = online + change;
+      if (next >= 210 && next <= 430) online = next;
+      const el = document.getElementById("onlineCount");
+      if (el) el.innerText = online;
+    }, 7000);
 
-      startButton.addEventListener("click", () => {
-        startButton.classList.add("hidden");
-        idInputSection.classList.remove("hidden");
-        betIdInput.focus();
-      });
+    // قائمة الفائزين بأسماء ومدن يمنية ومبالغ بالريال اليمني
+    const winnersList = [
+      { id: "5521", amount: "245,000", name: "محمد الهمداني", city: "صنعاء", time: "منذ دقيقتين" },
+      { id: "4518", amount: "380,500", name: "علي اليافعي", city: "عدن", time: "منذ 5 دقائق" },
+      { id: "9476", amount: "192,000", name: "عبدالله التعزي", city: "تعز", time: "منذ 8 دقائق" },
+      { id: "4412", amount: "510,000", name: "سارة الحضرمي", city: "المكلا", time: "منذ 12 دقيقة" },
+      { id: "3382", amount: "165,000", name: "طارق الصنعاني", city: "صنعاء", time: "منذ 4 دقائق" },
+      { id: "7741", amount: "428,000", name: "ناصر العولقي", city: "شبوة", time: "منذ 9 دقائق" },
+      { id: "8893", amount: "275,000", name: "خالد المأربي", city: "مأرب", time: "منذ 14 دقيقة" },
+      { id: "2217", amount: "315,000", name: "أروى العدنية", city: "عدن", time: "منذ 7 دقائق" },
+      { id: "6654", amount: "184,500", name: "ياسر الحديدي", city: "الحديدة", time: "منذ 16 دقيقة" },
+      { id: "3329", amount: "590,000", name: "صقر الحميري", city: "إب", time: "منذ 3 دقائق" },
+      { id: "9981", amount: "220,000", name: "مروان الذماري", city: "ذمار", time: "منذ 11 دقيقة" },
+      { id: "1124", amount: "460,000", name: "فاطمة البيضاني", city: "تعز", time: "منذ 18 دقيقة" }
+    ];
 
-      submitIdBtn.addEventListener("click", () => {
-        const value = betIdInput.value.trim();
-        const isValid = /^\d{6,}$/.test(value);
+    function updateWinners() {
+      const shuffled = [...winnersList].sort(() => Math.random() - 0.5);
+      const names = document.querySelectorAll(".winner-name");
+      const cities = document.querySelectorAll(".winner-city");
+      const times = document.querySelectorAll(".winner-time-text");
 
-        if (!isValid) {
-          inputError.classList.remove("hidden");
-        } else {
-          submitIdBtn.innerText = "Sincronizando...";
-          submitIdBtn.disabled = true;
-          
-          setTimeout(() => {
-            idInputSection.classList.add("hidden");
-            gameButtonsSection.classList.remove("hidden");
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }, 1500);
+      for (let i = 0; i < 4; i++) {
+        const w = shuffled[i];
+        const idEl = document.getElementById(`winner${i + 1}`);
+        const amtEl = document.getElementById(`amount${i + 1}`);
+        if (idEl) idEl.innerText = w.id;
+        if (amtEl) amtEl.innerText = w.amount;
+        if (names[i]) names[i].innerText = w.name;
+        if (cities[i]) cities[i].innerText = `• ${w.city}`;
+        if (times[i]) times[i].innerText = w.time;
+      }
+    }
+    updateWinners();
+    setInterval(updateWinners, 14000);
+
+    // مؤقت 48 ساعة
+    let timeLeft = 48 * 60 * 60;
+    function updateTimer() {
+      const el = document.getElementById("countdownTimer");
+      if (!el) return;
+      const h = Math.floor(timeLeft / 3600);
+      const m = Math.floor((timeLeft % 3600) / 60);
+      const s = timeLeft % 60;
+      el.innerText = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      if (timeLeft > 0) timeLeft--;
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // ربط الحساب
+    const connectBtn = document.getElementById("connectButton");
+    const userIdInput = document.getElementById("userId");
+    const inputError = document.getElementById("inputError");
+    const connectSuccessDiv = document.getElementById("connectionSuccess");
+    const accountIdDisplay = document.getElementById("accountIdDisplay");
+    const getSignalBtn = document.getElementById("getSignalButton");
+    const errorBox = document.getElementById("errorBox");
+
+    userIdInput.addEventListener("input", () => {
+      inputError.classList.add("hidden");
+    });
+
+    connectBtn.addEventListener("click", () => {
+      const userId = userIdInput.value.trim();
+      if (userId.length >= 4) {
+        inputError.classList.add("hidden");
+        connectBtn.disabled = true;
+        connectBtn.innerText = "⏳ جاري الاتصال بخادم اليمن...";
+        setTimeout(() => {
+          connectBtn.classList.add("hidden");
+          userIdInput.classList.add("hidden");
+          accountIdDisplay.innerText = userId;
+          connectSuccessDiv.classList.remove("hidden");
+        }, 1100);
+      } else {
+        inputError.classList.remove("hidden");
+        userIdInput.focus();
+      }
+    });
+
+    getSignalBtn.addEventListener("click", () => {
+      errorBox.classList.remove("hidden");
+      errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // زر نسخ الكود الترويجي
+    const copyPromoBtn = document.getElementById("copyPromoBtn");
+    copyPromoBtn.addEventListener("click", () => {
+      const code = document.getElementById("promoCode").innerText;
+      navigator.clipboard?.writeText(code);
+      copyPromoBtn.innerText = "تم النسخ ✅";
+      setTimeout(() => {
+        copyPromoBtn.innerText = "نسخ 📋";
+      }, 2000);
+    });
+
+    // حركة الظهور السلسة
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
       });
-    </script>
+    }, { threshold: 0.08 });
+  </script>
 </body>
 </html>
